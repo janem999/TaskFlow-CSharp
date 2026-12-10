@@ -337,6 +337,7 @@ namespace TaskFlow
             this.pnlDoneWeek.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
+            Theme.Apply(this);
 
         }
 

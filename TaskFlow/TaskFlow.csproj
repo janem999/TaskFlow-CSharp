@@ -45,6 +45,8 @@
     <Compile Include="Data\PasswordHasher.cs" />
     <Compile Include="Data\Session.cs" />
     <Compile Include="Data\Ui.cs" />
+    <Compile Include="UI\Theme.cs" />
+    <Compile Include="UI\BoardCards.cs" />
     <Compile Include="Forms\LoginForm.cs">
       <SubType>Form</SubType>
     </Compile>
