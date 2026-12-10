@@ -25,6 +25,9 @@ namespace TaskFlow
 
         public static readonly Color Header       = Color.FromArgb(30, 41, 59);
         public static readonly Color HeaderMuted  = Color.FromArgb(203, 213, 225);
+        public static readonly Color HeaderButtonBorder = Color.FromArgb(71, 85, 105);
+        public static readonly Color HeaderButtonHover  = Color.FromArgb(51, 65, 85);
+        public static readonly Color HeaderButtonDown   = Color.FromArgb(71, 85, 105);
 
         public static readonly Color Primary      = Color.FromArgb(79, 70, 229);
         public static readonly Color PrimaryHover = Color.FromArgb(67, 56, 202);
@@ -57,6 +60,14 @@ namespace TaskFlow
         private const int GridRowHeight = 30;
         private const int GridHeaderHeight = 36;
 
+        private const int LogoLeft = 18;
+        private const int LogoSize = 30;
+        private const int LogoTitleGap = 10;
+        private const int StatIconSize = 30;
+        private const int StatIconMargin = 10;
+        private const float StatIconGlyphSize = 11F;
+        private const int StatIconTintAlpha = 28;
+
         private static readonly HashSet<string> PrimaryButtons =
             new HashSet<string> { "btnLogin", "btnRegister", "btnAdd" };
 
@@ -67,6 +78,12 @@ namespace TaskFlow
         {
             { "pnlOpen", Primary }, { "pnlOverdue", Danger },
             { "pnlDueWeek", Warning }, { "pnlDoneWeek", Success }
+        };
+
+        private static readonly Dictionary<string, char> StatCardIcons = new Dictionary<string, char>
+        {
+            { "pnlOpen", Icons.CheckList }, { "pnlOverdue", Icons.Warning },
+            { "pnlDueWeek", Icons.Calendar }, { "pnlDoneWeek", Icons.CheckMark }
         };
 
         private static readonly Dictionary<string, Color> LaneHeaders = new Dictionary<string, Color>
@@ -119,6 +136,10 @@ namespace TaskFlow
             {
                 p.BackColor = Header;
                 p.Paint += PaintHeaderAccent;
+                p.Paint += PaintHeaderLogo;
+                // Make room for the logo to the left of the page title.
+                Control title = p.Controls["lblHeader"];
+                if (title != null) title.Left = LogoLeft + LogoSize + LogoTitleGap;
                 return;
             }
 
@@ -138,13 +159,33 @@ namespace TaskFlow
                 e.Graphics.FillRectangle(b, 0, p.Height - HeaderAccentHeight, p.Width, HeaderAccentHeight);
         }
 
+        private static void PaintHeaderLogo(object sender, PaintEventArgs e)
+        {
+            var p = (Panel)sender;
+            int top = (p.Height - HeaderAccentHeight - LogoSize) / 2;
+            Icons.DrawLogo(e.Graphics, new Rectangle(LogoLeft, top, LogoSize, LogoSize));
+        }
+
         private static void PaintStatCard(object sender, PaintEventArgs e)
         {
             var p = (Panel)sender;
+            var accent = (Color)p.Tag;
             using (var pen = new Pen(Border))
                 e.Graphics.DrawRectangle(pen, 0, 0, p.Width - 1, p.Height - 1);
-            using (var b = new SolidBrush((Color)p.Tag))
+            using (var b = new SolidBrush(accent))
                 e.Graphics.FillRectangle(b, 0, 0, 4, p.Height);
+
+            char glyph;
+            if (!StatCardIcons.TryGetValue(p.Name, out glyph)) return;
+
+            // Soft tinted circle in the top-right corner with the card's icon in it.
+            var circle = new Rectangle(p.Width - StatIconMargin - StatIconSize, StatIconMargin, StatIconSize, StatIconSize);
+            SmoothingMode oldMode = e.Graphics.SmoothingMode;
+            e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
+            using (var tint = new SolidBrush(Color.FromArgb(StatIconTintAlpha, accent)))
+                e.Graphics.FillEllipse(tint, circle);
+            e.Graphics.SmoothingMode = oldMode;
+            Icons.Draw(e.Graphics, glyph, accent, StatIconGlyphSize, circle);
         }
 
         private static void PaintSidebar(object sender, PaintEventArgs e)
@@ -225,10 +266,13 @@ namespace TaskFlow
             b.Cursor = Cursors.Hand;
             b.FlatAppearance.BorderSize = 1;
 
-            if (NavButtons.Contains(b.Name))         StyleNavButton(b);
+            if (b.Name == "btnBack")                 SetButtonColors(b, Header, Color.White, HeaderButtonBorder, HeaderButtonHover, HeaderButtonDown);
+            else if (NavButtons.Contains(b.Name))    StyleNavButton(b);
             else if (PrimaryButtons.Contains(b.Name)) SetButtonColors(b, Primary, Color.White, Primary, PrimaryHover, PrimaryDown);
             else if (b.Name == "btnDelete")          SetButtonColors(b, Surface, Danger, Color.FromArgb(252, 165, 165), DangerSoft, Color.FromArgb(254, 226, 226));
             else                                     SetButtonColors(b, Surface, TextSoft, BorderStrong, Background, Border);
+
+            Icons.Attach(b);   // after the colors, so the icon matches the text color
         }
 
         private static void StyleNavButton(Button b)

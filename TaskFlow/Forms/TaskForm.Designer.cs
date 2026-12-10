@@ -30,6 +30,7 @@ namespace TaskFlow
         {
             this.pnlHeader = new System.Windows.Forms.Panel();
             this.lblHeader = new System.Windows.Forms.Label();
+            this.btnBack = new System.Windows.Forms.Button();
             this.lblTitle = new System.Windows.Forms.Label();
             this.txtTitle = new System.Windows.Forms.TextBox();
             this.lblDescription = new System.Windows.Forms.Label();
@@ -68,6 +69,7 @@ namespace TaskFlow
             // 
             // pnlHeader
             // 
+            this.pnlHeader.Controls.Add(this.btnBack);
             this.pnlHeader.Controls.Add(this.lblHeader);
             this.pnlHeader.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
             this.pnlHeader.Dock = System.Windows.Forms.DockStyle.Top;
@@ -85,6 +87,17 @@ namespace TaskFlow
             this.lblHeader.Name = "lblHeader";
             this.lblHeader.TabIndex = 1;
             this.lblHeader.Text = "Tasks";
+            // 
+            // btnBack
+            // 
+            this.btnBack.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnBack.DialogResult = System.Windows.Forms.DialogResult.Cancel;
+            this.btnBack.Location = new System.Drawing.Point(1072, 13);
+            this.btnBack.Name = "btnBack";
+            this.btnBack.Size = new System.Drawing.Size(90, 30);
+            this.btnBack.TabIndex = 100;
+            this.btnBack.Text = "Back";
+            this.btnBack.UseVisualStyleBackColor = true;
             // 
             // lblTitle
             // 
@@ -376,6 +389,7 @@ namespace TaskFlow
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.White;
+            this.CancelButton = this.btnBack;
             this.ClientSize = new System.Drawing.Size(1180, 640);
             this.Controls.Add(this.dgv);
             this.Controls.Add(this.txtSearch);
@@ -429,6 +443,7 @@ namespace TaskFlow
 
         private System.Windows.Forms.Panel pnlHeader;
         private System.Windows.Forms.Label lblHeader;
+        private System.Windows.Forms.Button btnBack;
         private System.Windows.Forms.Label lblTitle;
         private System.Windows.Forms.TextBox txtTitle;
         private System.Windows.Forms.Label lblDescription;

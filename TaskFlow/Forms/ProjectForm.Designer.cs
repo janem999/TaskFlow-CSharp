@@ -30,6 +30,7 @@ namespace TaskFlow
         {
             this.pnlHeader = new System.Windows.Forms.Panel();
             this.lblHeader = new System.Windows.Forms.Label();
+            this.btnBack = new System.Windows.Forms.Button();
             this.lblWorkspace = new System.Windows.Forms.Label();
             this.cboWorkspace = new System.Windows.Forms.ComboBox();
             this.lblName = new System.Windows.Forms.Label();
@@ -54,6 +55,7 @@ namespace TaskFlow
             // 
             // pnlHeader
             // 
+            this.pnlHeader.Controls.Add(this.btnBack);
             this.pnlHeader.Controls.Add(this.lblHeader);
             this.pnlHeader.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(64)))), ((int)(((byte)(64)))), ((int)(((byte)(64)))));
             this.pnlHeader.Dock = System.Windows.Forms.DockStyle.Top;
@@ -71,6 +73,17 @@ namespace TaskFlow
             this.lblHeader.Name = "lblHeader";
             this.lblHeader.TabIndex = 1;
             this.lblHeader.Text = "Projects";
+            // 
+            // btnBack
+            // 
+            this.btnBack.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnBack.DialogResult = System.Windows.Forms.DialogResult.Cancel;
+            this.btnBack.Location = new System.Drawing.Point(792, 13);
+            this.btnBack.Name = "btnBack";
+            this.btnBack.Size = new System.Drawing.Size(90, 30);
+            this.btnBack.TabIndex = 100;
+            this.btnBack.Text = "Back";
+            this.btnBack.UseVisualStyleBackColor = true;
             // 
             // lblWorkspace
             // 
@@ -236,6 +249,7 @@ namespace TaskFlow
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.White;
+            this.CancelButton = this.btnBack;
             this.ClientSize = new System.Drawing.Size(900, 520);
             this.Controls.Add(this.dgv);
             this.Controls.Add(this.chkShowArchived);
@@ -276,6 +290,7 @@ namespace TaskFlow
 
         private System.Windows.Forms.Panel pnlHeader;
         private System.Windows.Forms.Label lblHeader;
+        private System.Windows.Forms.Button btnBack;
         private System.Windows.Forms.Label lblWorkspace;
         private System.Windows.Forms.ComboBox cboWorkspace;
         private System.Windows.Forms.Label lblName;

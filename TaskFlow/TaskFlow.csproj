@@ -47,6 +47,7 @@
     <Compile Include="Data\Ui.cs" />
     <Compile Include="UI\Theme.cs" />
     <Compile Include="UI\BoardCards.cs" />
+    <Compile Include="UI\Icons.cs" />
     <Compile Include="Forms\LoginForm.cs">
       <SubType>Form</SubType>
     </Compile>
