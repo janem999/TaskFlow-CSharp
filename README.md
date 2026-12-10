@@ -9,6 +9,9 @@ Desktop forms for the TaskFlowDB SQL Server database (masterfile: `Database/Task
 3. **Set your server name.** Open `TaskFlow/Data/Db.cs` and change `localhost`
    to the server name from the SSMS "Connect to Server" window, for example `.\SQLEXPRESS`.
 4. **Run.** Press F5, click **Register here**, create an account, then log in.
+5. **Optional: load example data.** Open `Database/SampleData.sql` in SSMS, set `@email`
+   to the account you just registered, and press F5. It adds 6 projects (one archived)
+   and 18 tasks across the Study and Work workspaces, with due dates relative to today.
 
 ## Forms
 
@@ -29,6 +32,7 @@ Desktop forms for the TaskFlowDB SQL Server database (masterfile: `Database/Task
 ```
 TaskFlow.sln
 Database/TaskFlow.sql      masterfile (tables + trigger)
+Database/SampleData.sql    example projects and tasks for one account
 TaskFlow/
   Data/Db.cs               connection string + Query / Execute / Scalar helpers
   Data/Session.cs          logged-in user
