@@ -13,6 +13,7 @@ namespace TaskFlow
         public TagForm()
         {
             InitializeComponent();
+            Theme.Apply(this);
         }
 
         private void TagForm_Load(object sender, EventArgs e)

@@ -10,6 +10,7 @@ namespace TaskFlow
         public LoginForm()
         {
             InitializeComponent();
+            Theme.Apply(this);
         }
 
         private void btnLogin_Click(object sender, EventArgs e)

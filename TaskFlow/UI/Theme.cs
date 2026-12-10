@@ -9,7 +9,8 @@ namespace TaskFlow
 {
     /// <summary>
     /// Visual theme for every form. Purely cosmetic: it only changes colors, fonts,
-    /// borders and painting. Call Theme.Apply(this) at the end of InitializeComponent.
+    /// borders and painting. Call Theme.Apply(this) in each form's constructor, right after
+    /// InitializeComponent() (not inside it, so the Visual Studio designer leaves it alone).
     /// </summary>
     public static class Theme
     {

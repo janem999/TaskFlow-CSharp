@@ -13,6 +13,7 @@ namespace TaskFlow
         public ProjectForm()
         {
             InitializeComponent();
+            Theme.Apply(this);
         }
 
         private void ProjectForm_Load(object sender, EventArgs e)

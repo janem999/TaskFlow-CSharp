@@ -11,6 +11,7 @@ namespace TaskFlow
         public RegisterForm()
         {
             InitializeComponent();
+            Theme.Apply(this);
         }
 
         private void btnRegister_Click(object sender, EventArgs e)

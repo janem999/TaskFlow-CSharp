@@ -35,6 +35,7 @@ namespace TaskFlow
         public BoardForm()
         {
             InitializeComponent();
+            Theme.Apply(this);
 
             // Each ListBox's Tag holds its TASK.status value (set in the designer).
             foreach (ListBox lb in new[] { lstBacklog, lstTodo, lstInProgress, lstReview, lstDone })

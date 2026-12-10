@@ -26,6 +26,7 @@ namespace TaskFlow
         public TaskForm()
         {
             InitializeComponent();
+            Theme.Apply(this);
         }
 
         private void TaskForm_Load(object sender, EventArgs e)

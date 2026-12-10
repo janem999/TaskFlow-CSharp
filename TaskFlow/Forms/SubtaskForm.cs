@@ -14,6 +14,7 @@ namespace TaskFlow
         public SubtaskForm()
         {
             InitializeComponent();
+            Theme.Apply(this);
         }
 
         public SubtaskForm(Guid taskId, string taskTitle) : this()

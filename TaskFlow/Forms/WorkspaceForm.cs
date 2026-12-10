@@ -13,6 +13,7 @@ namespace TaskFlow
         public WorkspaceForm()
         {
             InitializeComponent();
+            Theme.Apply(this);
         }
 
         private void WorkspaceForm_Load(object sender, EventArgs e)

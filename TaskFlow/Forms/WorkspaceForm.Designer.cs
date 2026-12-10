@@ -238,7 +238,6 @@ namespace TaskFlow
             this.pnlColor.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
-            Theme.Apply(this);
 
         }
 

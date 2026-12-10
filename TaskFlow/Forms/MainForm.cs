@@ -14,6 +14,7 @@ namespace TaskFlow
         public MainForm()
         {
             InitializeComponent();
+            Theme.Apply(this);
             lblUser.Text = "Signed in as " + Session.Email;
         }
 
